@@ -14,9 +14,9 @@ class CircleShape(pygame.sprite.Sprite):
         self.radius = radius
 
     def draw(self, screen):
-        # must override
+        # must override in subclass
         pass
 
     def update(self, dt):
-        # must override
+        # must override in subclass
         pass

@@ -2,6 +2,7 @@ import pygame
 from constants import *  
 from logger import log_state
 from circleshape import CircleShape
+from player import Player
 def main():
     pygame.init()
     game_clock = pygame.time.Clock()
@@ -9,6 +10,7 @@ def main():
     FPS = 60
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     version = pygame.version.ver
+    Player_1 = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)  # Create a player instance for demonstration
     while True:
         log_state()
         for event in pygame.event.get():
@@ -18,15 +20,12 @@ def main():
                 return
 
 
-        # Game logic and rendering would go here
-
+        # Game logic and rendering would go here     
+        Player_1.draw(screen)  # Draw the player for demonstration
         pygame.display.flip()
         time_passed = game_clock.tick(FPS)
         dt = time_passed / 1000.0  # Convert milliseconds to seconds
-        # print(dt)
-    print(f"Starting Asteroids with pygame version: {version}")
-    print(f"Screen width: {SCREEN_WIDTH}")
-    print(f"Screen height: {SCREEN_HEIGHT}")
+
 
 
 if __name__ == "__main__":
