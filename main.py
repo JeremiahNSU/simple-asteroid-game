@@ -22,6 +22,7 @@ def main():
 
         # Game logic and rendering would go here     
         Player_1.draw(screen)  # Draw the player for demonstration
+        Player_1.update(dt)  
         pygame.display.flip()
         time_passed = game_clock.tick(FPS)
         dt = time_passed / 1000.0  # Convert milliseconds to seconds

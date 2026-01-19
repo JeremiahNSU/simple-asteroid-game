@@ -18,5 +18,5 @@ class CircleShape(pygame.sprite.Sprite):
         pass
 
     def update(self, dt):
-        # must override in subclass
+        # must override
         pass
