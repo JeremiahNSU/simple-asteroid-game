@@ -1,7 +1,7 @@
 import pygame 
 from constants import *  
 from logger import log_state
-from circleshape import CircleShape
+# from circleshape import CircleShape
 from player import Player
 def main():
     pygame.init()
@@ -10,7 +10,11 @@ def main():
     FPS = 60
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     version = pygame.version.ver
-    Player_1 = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)  # Create a player instance for demonstration
+    
+    updatable = pygame.sprite.Group() # Group for updatable sprites
+    drawable = pygame.sprite.Group() # Group for drawable sprites
+    Player.containers = (updatable, drawable)
+    Player_1 = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)  # Create a player instance
     while True:
         log_state()
         for event in pygame.event.get():
@@ -20,10 +24,13 @@ def main():
                 return
 
 
-        # Game logic and rendering would go here     
-        Player_1.draw(screen)  # Draw the player for demonstration
-        Player_1.update(dt)  
+        # Game logic and rendering   
+        for sprite in drawable:
+            sprite.draw(screen)
+        updatable.update(dt)
+        #refresh display
         pygame.display.flip()
+        #control frame rate
         time_passed = game_clock.tick(FPS)
         dt = time_passed / 1000.0  # Convert milliseconds to seconds
 
