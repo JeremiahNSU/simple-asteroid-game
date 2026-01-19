@@ -1,6 +1,7 @@
+import sys
 import pygame 
 from constants import *  
-from logger import log_state
+from logger import log_state, log_event
 # from circleshape import CircleShape
 from player import Player
 from asteroid import Asteroid
@@ -36,6 +37,11 @@ def main():
         for sprite in drawable:
             sprite.draw(screen)
         updatable.update(dt)
+        for asteroid in asteroids:
+            if Player_1.collides_with(asteroid):
+                log_event("player_hit")
+                print("Game Over!")
+                sys.exit()
         #refresh display
         pygame.display.flip()
         #control frame rate
